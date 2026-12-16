@@ -85,6 +85,22 @@ format:
       - text: |
           <script data-goatcounter="https://tatekihara.goatcounter.com/count"
                   async src="//gc.zgo.at/count.js"></script>
+      # アクセス解析（Google Analytics 4、2026-12-16 設置）。researchmap のページと同じ測定 ID で、
+      # GoatCounter と並行して計測する。本番のホスト名で開いたときだけ読み込むので、
+      # quarto preview はカウントされない。
+      - text: |
+          <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          if (/^(www\.)?tatekihara\.com$/.test(location.hostname)) {
+            gtag('js', new Date());
+            gtag('config', 'G-X6ZHH6K1D7');
+            var gaScript = document.createElement('script');
+            gaScript.async = true;
+            gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-X6ZHH6K1D7';
+            document.head.appendChild(gaScript);
+          }
+          </script>
       # ナビの「Teaching」は 2 項目のメニュー（Classes / For Students、2026-10-04）。Quarto はメニューの中の
       # ページを開いているときに現在地の印を付けないので、ここで「Teaching」に付ける。
       - text: |
